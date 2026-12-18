@@ -85,27 +85,32 @@ function scene(x,y,z){
   d=smin(d,ell(x,y,z,0,-2.0,-.1,1.7,.55,.7),.25);         // shoulders
   d=smax(d,-sph(ax,y,z,.29,.13,.92,.105),.12);             // eye sockets
   return d}
-const caches={};
-function build(W,H){const k=W+'x'+H;if(caches[k])return caches[k];
-  const hit=new Uint8Array(W*H),P=new Float32Array(W*H*3),N=new Float32Array(W*H*3);
-  const xs=1.3,y0=-1.75,y1=1.5;
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
-    const x=(i/(W-1)*2-1)*xs,y=y1-(j/(H-1))*(y1-y0);let t=0,ok=false,z=3;
-    for(let s=0;s<70;s++){z=3-t;const d=scene(x,y,z);if(d<.0015){ok=true;break}t+=d;if(t>6)break}
-    const idx=j*W+i;if(!ok)continue;hit[idx]=1;P[idx*3]=x;P[idx*3+1]=y;P[idx*3+2]=z;
-    const e=.004,nx=scene(x+e,y,z)-scene(x-e,y,z),ny=scene(x,y+e,z)-scene(x,y-e,z),nz=scene(x,y,z+e)-scene(x,y,z-e);
-    const l=Math.hypot(nx,ny,nz)||1;N[idx*3]=nx/l;N[idx*3+1]=ny/l;N[idx*3+2]=nz/l}
-  return caches[k]={W,H,hit,P,N}}
+const caches={},building={};
+function buildAsync(W,H,tok,cb){const k=W+'x'+H;if(caches[k])return cb(caches[k]);
+  let B=building[k];if(!B){B=building[k]={hit:new Uint8Array(W*H),P:new Float32Array(W*H*3),N:new Float32Array(W*H*3),j:0}}
+  const {hit,P,N}=B,xs=1.3,y0=-1.75,y1=1.5;
+  (function pass(){if(tok!==gen)return;const t0=performance.now();
+    while(B.j<H&&performance.now()-t0<8){const j=B.j;
+      for(let i=0;i<W;i++){const x=(i/(W-1)*2-1)*xs,y=y1-(j/(H-1))*(y1-y0);let t=0,ok=false,z=3;
+        for(let s=0;s<70;s++){z=3-t;const d=scene(x,y,z);if(d<.0015){ok=true;break}t+=d;if(t>6)break}
+        const idx=j*W+i;if(!ok)continue;hit[idx]=1;P[idx*3]=x;P[idx*3+1]=y;P[idx*3+2]=z;
+        const e=.004,nx=scene(x+e,y,z)-scene(x-e,y,z),ny=scene(x,y+e,z)-scene(x,y-e,z),nz=scene(x,y,z+e)-scene(x,y,z-e);
+        const l=Math.hypot(nx,ny,nz)||1;N[idx*3]=nx/l;N[idx*3+1]=ny/l;N[idx*3+2]=nz/l}
+      B.j++}
+    if(B.j<H)setTimeout(pass,0);else{caches[k]={W,H,hit,P,N};delete building[k];cb(caches[k])}})()}
+let gen=0;
 const DEG=Math.PI/180;
 function Ldir(az,el){return[Math.sin(az*DEG)*Math.cos(el*DEG),Math.sin(el*DEG),Math.cos(az*DEG)*Math.cos(el*DEG)]}
 function shadow(px,py,pz,L,k,steps){let res=1,t=.03;for(let s=0;s<steps;s++){const h=scene(px+L[0]*t,py+L[1]*t,pz+L[2]*t);res=Math.min(res,k*h/t);if(res<.003)return 0;t+=Math.min(Math.max(h,.03),.22);if(t>4)break}return Math.max(0,Math.min(1,res))}
 const off=document.createElement('canvas');
 const state={az:45,el:45,soft:25,fill:10,fAz:-30,fEl:5,name:'rembrandt'};
-function render(W,H){const c=build(W,H);off.width=W;off.height=H;const ox=off.getContext('2d'),img=ox.createImageData(W,H),o=img.data;
+function render(W,H,tok,done){buildAsync(W,H,tok,c=>renderWith(c,W,H,tok,done))}
+function renderWith(c,W,H,tok,done){const ox=off.getContext('2d');if(off.width!==W)off.width=W;if(off.height!==H)off.height=H;const img=ox.createImageData(W,H),o=img.data;
   const k1=3+Math.pow(1-state.soft/100,2)*60,w=state.soft/100*.45;
   const L1=Ldir(state.az,state.el),L2=Ldir(state.fAz,state.fEl),fi=state.fill/100;
   const steps=W>200?26:18;
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const idx=j*W+i,q=idx*4;
+  let jj=0;(function pass(){if(tok!==gen)return;const t0=performance.now();
+  while(jj<H&&performance.now()-t0<8){const j=jj++;for(let i=0;i<W;i++){const idx=j*W+i,q=idx*4;
     if(!c.hit[idx]){const v=j/H,g=12+v*10,rim=Math.max(0,Math.sin(state.az*DEG))*0+0;
       const dx=(i/W-.5),bg=g+18*Math.exp(-((dx-Math.sin(state.az*DEG)*.35)**2)*6)*Math.max(0,Math.cos(state.el*DEG));
       o[q]=bg;o[q+1]=bg;o[q+2]=bg+2;o[q+3]=255;continue}
@@ -119,10 +124,12 @@ function render(W,H){const c=build(W,H);off.width=W;off.height=H;const ox=off.ge
     const hairT=Math.max(0,Math.min(1,(py-(.74-Math.max(0,.55-pz)*.95))/.06)),al=1-hairT*.85,spp=sp*(1-hairT*.7);
     let r=al*.84*(amb+key*1.0+fill*.92)+spp,g=al*.78*(amb+key*.97+fill*.96)+spp,b=al*.71*(amb+key*.9+fill*1.0)+spp;
     const tm=x=>{x=x/(1+x*.25);return Math.pow(Math.min(1,x),1/2.2)*255};
-    o[q]=tm(r);o[q+1]=tm(g);o[q+2]=tm(b);o[q+3]=255}
-  ox.putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(off,0,0,cv.width,cv.height)}
+    o[q]=tm(r);o[q+1]=tm(g);o[q+2]=tm(b);o[q+3]=255}}
+  if(jj<H){setTimeout(pass,0);return}
+  ox.putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(off,0,0,cv.width,cv.height);done&&done()})()}
 let pending=0,hq=0;
-function draw(){cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{render(160,200);updateMeter();clearTimeout(hq);hq=setTimeout(()=>render(400,500),140)})}
+const HQ=(matchMedia('(pointer:coarse)').matches||innerWidth<700)?[240,300]:[400,500];
+function draw(){cancelAnimationFrame(pending);clearTimeout(hq);const tok=++gen;updateMeter();pending=requestAnimationFrame(()=>{render(160,200,tok,()=>{hq=setTimeout(()=>render(HQ[0],HQ[1],tok),140)})})}
 function updateMeter(){const f=state.fill/100,st=f>0?Math.log2((1+f*.9)/(f*.9)):null;
   $('#meter').innerHTML='主燈 '+Math.round(state.az)+'° / 高 '+Math.round(state.el)+'°<br>光比 '+(st===null?'無補光':'約 '+st.toFixed(1)+' 級')}
 
@@ -303,16 +310,16 @@ const cats=[
 const tabs=$('#caseTabs'),im=$('#caseImg'),cnt=$('#caseCount'),tag=$('#caseTag'),ttl=$('#caseTitle'),dsc=$('#caseDesc'),strip=$('#caseStrip');
 if(!tabs)return;
 let ci=0,ii=0;
-cats.forEach((c,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=(i+1)+' '+c.k;b.onclick=()=>{ci=i;ii=0;draw()};tabs.appendChild(b)});
-function draw(){const c=cats[ci];
+cats.forEach((c,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=(i+1)+' '+c.k;b.onclick=()=>{ci=i;ii=0;cDraw()};tabs.appendChild(b)});
+function cDraw(){const c=cats[ci];
  $$('.pill',tabs).forEach((b,k)=>b.classList.toggle('on',k===ci));
  tag.textContent='STEP '+(ci+1)+' / '+cats.length;ttl.textContent=c.k;dsc.textContent=c.d;
- strip.innerHTML='';c.f.forEach((f,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','第'+(k+1)+'張');const t=document.createElement('img');t.src='img/case/'+f+'.webp';t.alt='';t.loading='lazy';b.appendChild(t);b.onclick=()=>{ii=k;show()};strip.appendChild(b)});
- show()}
-function show(){const c=cats[ci];im.style.opacity=.2;const n=new Image();n.onload=()=>{im.src=n.src;im.style.opacity=1};n.src='img/case/'+c.f[ii]+'.webp';
+ strip.innerHTML='';c.f.forEach((f,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','第'+(k+1)+'張');const t=document.createElement('img');t.src='img/case/'+f+'.webp';t.alt='';t.loading='lazy';b.appendChild(t);b.onclick=()=>{ii=k;cShow()};strip.appendChild(b)});
+ cShow()}
+function cShow(){const c=cats[ci];im.style.opacity=.2;const n=new Image();n.onload=()=>{im.src=n.src;im.style.opacity=1};n.src='img/case/'+c.f[ii]+'.webp';
  cnt.textContent=(ii+1)+' / '+c.f.length;$$('button',strip).forEach((b,k)=>b.classList.toggle('on',k===ii))}
-function step(d){const c=cats[ci];ii+=d;if(ii>=c.f.length){ci=(ci+1)%cats.length;ii=0;draw();return}if(ii<0){ci=(ci+cats.length-1)%cats.length;ii=cats[ci].f.length-1;draw();return}show()}
-$('#cPrev').onclick=()=>step(-1);$('#cNext').onclick=()=>step(1);
-draw();
+function cStep(d){const c=cats[ci];ii+=d;if(ii>=c.f.length){ci=(ci+1)%cats.length;ii=0;cDraw();return}if(ii<0){ci=(ci+cats.length-1)%cats.length;ii=cats[ci].f.length-1;cDraw();return}cShow()}
+$('#cPrev').onclick=()=>cStep(-1);$('#cNext').onclick=()=>cStep(1);
+cDraw();
 }
 })();
