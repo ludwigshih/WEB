@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商業攝影棚｜系專業實驗室｜中國科技大學視覺傳達設計系</title>
+<meta name="claude:search" content="商業攝影棚介紹網頁，仿視傳系專業實驗室風格。可用滑鼠當聚光燈探索攝影棚、點開器材角落的說明、拖曳燈位在即時運算的石膏頭像上試林布蘭光與蝴蝶光等人像光型，並看五個期末作業的驗收示意與設備清單。米色底、襯線標題、黃色螢光筆重點，中段為暗色攝影棚風格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">中國科技大學視覺傳達設計系<small>暨碩士班 · 商業攝影棚</small></a>
+  <ul>
+    <li><a href="#stage">進棚看看</a></li>
+    <li><a href="#tour">亂中有序</a></li>
+    <li><a href="#lab">光的實驗</a></li>
+    <li><a href="#works">作業示範</a></li>
+    <li><a href="#course">課程</a></li>
+    <li><a href="#gear">設備</a></li>
+  </ul>
+  <a class="back" href="https://web.cute.edu.tw/dvcd/facilities.html">← 系專業實驗室</a>
+</div></header>
+
+<div class="hero" id="top">
+  <img src="img/hero-cyc.webp" alt="">
+  <div class="in">
+    <h1>商業攝影棚</h1>
+    <div class="en">COMMERCIAL PHOTO STUDIO</div>
+    <div class="crumb">首頁 / 關於本系 / 系專業實驗室 / 商業攝影棚</div>
+  </div>
+</div>
+
+<section class="intro"><div class="wrap">
+  <div class="eyebrow">PHOTO STUDIO · 專業教室</div>
+  <div class="intro-grid">
+    <div>
+      <h2>看起來很亂，<br>是因為<mark>光</mark>一直在被做出來。</h2>
+      <p class="lead">新竹校區日B113。一面白牆就是無縫背景，四台以上閃燈同時待命，多色背景紙隨時降下來。這裡沒有擺好的樣品間，只有被一屆屆同學拉過來、架起來、拍完又收回去的燈。想知道這間棚能做什麼，往下滑，用滑鼠當一盞燈。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="11">0</b><span>閃光棚燈<br>（含 600W 級）</span></div>
+      <div class="stat"><b data-n="6">0</b><span>組無線閃燈<br>觸發器</span></div>
+      <div class="stat"><b data-n="3">0</b><span>支測光表<br>量光不靠猜</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stage" id="stage"><div class="wrap">
+  <div class="eyebrow">STAGE · 01</div>
+  <h2>關著燈的攝影棚，你來打光。</h2>
+  <p class="sub">滑鼠（手指）就是一盞聚光燈，被照到的地方才看得見。點一下，閃燈會「啪」地全亮。</p>
+  <div class="spot" id="spot">
+    <img class="dim" id="spotDim" src="img/hero-cyc.webp" alt="攝影棚">
+    <img class="lit" id="spotLit" src="img/hero-cyc.webp" alt="">
+    <div class="flash" id="flash"></div>
+    <div class="cursor"></div>
+    <div class="hint">MOVE = 聚光燈　CLICK = 閃燈</div>
+  </div>
+  <div class="spot-ctrl" id="spotTabs"></div>
+</div></section>
+
+<section id="tour"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">TOUR · 02</div><h2 style="margin-top:8px">亂中有序：點開每個角落</h2></div><p>每一堆看似雜亂的東西，都有自己的工作。</p></div>
+  <div class="tour reveal">
+    <div>
+      <div class="tour-tabs" id="tourTabs"></div>
+      <div class="tour-img" id="tourImg"><img id="tourPhoto" alt=""></div>
+    </div>
+    <div class="tour-info" id="tourInfo"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">BEFORE / AFTER · 03</div><h2 style="margin-top:8px">同一個角落，換一種看法</h2></div><p>左右拖曳。左：隨手拍；右：調光調色後。</p></div>
+  <div class="ba reveal" id="ba">
+    <img src="img/graded-corner.webp" alt="調色後">
+    <img class="top" src="img/raw-corner.webp" alt="原始">
+    <div class="bar"></div>
+    <span class="cap l">隨手拍</span><span class="cap r">調色後</span>
+  </div>
+</div></section>
+
+<section class="lab" id="lab"><div class="wrap">
+  <div class="eyebrow">LIGHTING LAB · 04</div>
+  <h2>光的實驗室：自己把光擺上去</h2>
+  <p class="sub">期中作業要拍的指定光型，先在這裡玩熟。拖曳左下角的圓盤，把主燈移到臉的任何一側；或直接按光型按鈕。圖中是以電腦即時運算的石膏頭像，不是真人。</p>
+  <div class="lab-grid">
+    <div class="view">
+      <canvas id="bust" width="400" height="500"></canvas>
+      <div class="meter" id="meter"></div>
+    </div>
+    <div class="panel">
+      <div class="presets" id="presets"></div>
+      <div class="explain" id="explain"></div>
+      <div class="topv">
+        <svg id="topv" viewBox="-85 -85 170 170"></svg>
+        <div class="note">俯視圖：<b>下方是相機</b>，中間是被拍的人。拖曳黃色圓點即可繞著人移動主燈。</div>
+      </div>
+      <div class="sliders">
+        <label>燈的高度<input type="range" id="el" min="-30" max="80" value="40"><output id="elO"></output></label>
+        <label>光源大小<input type="range" id="soft" min="0" max="100" value="60"><output id="softO"></output></label>
+        <label>補光比例<input type="range" id="fill" min="0" max="100" value="15"><output id="fillO"></output></label>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">ASSIGNMENTS · 05</div><h2 style="margin-top:8px">作業長什麼樣子：五個期末題目</h2></div><p>依課程規定的驗收條件繪製的示意圖（網頁繪製，非實拍照片）。</p></div>
+  <div class="spot-ctrl reveal" id="workTabs" style="margin:0 0 16px"></div>
+  <div class="brief reveal">
+    <div class="art" id="art"></div>
+    <div class="check" id="check"></div>
+  </div>
+</div></section>
+
+<section id="course" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">COURSE · 06</div><h2 style="margin-top:8px">在這間棚，你會依序學到</h2></div><p>以「商業攝影」課程進度為例（115 學年第 1 學期）。</p></div>
+  <div class="course reveal" id="courseGrid"></div>
+</div></section>
+
+<section id="gear" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><div><div class="eyebrow">GEAR · 07</div><h2 style="margin-top:8px">設備清單</h2></div><p>依 115 學年度固定資產盤點資料整理；教育部獎補助款與校款逐年添購。</p></div>
+  <div class="gear-hero reveal" id="gearHero"></div>
+  <div class="spot-ctrl" id="gearTabs"></div>
+  <div class="gear-list" id="gearList"></div>
+</div></section>
+
+<footer><div class="wrap row">
+  <div>
+    <h3>商業攝影棚</h3>
+    <div>新竹校區 日B113 · 系專業實驗室</div>
+    <div>管理老師：施盈廷</div>
+    <a class="cta" href="https://web.cute.edu.tw/dvcd/facilities.html">回到系專業實驗室</a>
+  </div>
+  <div style="max-width:420px;font-size:12px;line-height:1.7;opacity:.7">頁面中的光型實驗以程式即時運算；「作業示範」為網頁繪製的示意圖，用來說明驗收條件，不是學生作品。照片為攝影棚現況，經調色處理。</div>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
