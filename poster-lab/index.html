@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海報實驗室｜中國科技大學視覺傳達設計系</title>
+<meta name="description" content="一間沒有教室的專業教室：從一句話到 70×100 公分的海報製作流程，搭配學生得獎作品解剖。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body id="top">
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top">中國科技大學視覺傳達設計系<small>暨碩士班 · 海報實驗室</small></a>
+  <ul><li><a href="#s1">流程</a></li><li><a href="#wall">得獎作品牆</a></li><li><a href="#archive">作品館</a></li></ul>
+  <a class="back" href="https://web.cute.edu.tw/dvcd/facilities.html">← 系專業實驗室</a>
+</div></nav>
+
+<header class="hero pl"><div class="wrap grid">
+  <div>
+    <div class="crumb">系專業實驗室 › 海報實驗室</div>
+    <div class="eyebrow">POSTER LAB · CONCEPT CLASSROOM</div>
+    <h1>海報<span>實驗室</span></h1>
+    <p class="lead">這間教室沒有門牌，也沒有桌椅。它是一條流程：從「一句話」開始，到 70×100 公分的成品結束。往下走六站，每一站都能動手玩。</p>
+    <div class="hstats">
+      <div><b>6</b><span>站：從發想到出圖</span></div>
+      <div><b>7</b><span>張學生得獎海報解剖</span></div>
+      <div><b>0</b><span>間實體教室</span></div>
+    </div>
+    <div class="hint">MOVE = 重新構圖　CLICK = 換配色</div>
+  </div>
+  <div class="polywrap"><span class="tape l"></span><span class="tape r"></span><canvas id="hero" width="480" height="640" aria-label="會跟著滑鼠重新構圖的海報"></canvas></div>
+</div></header>
+
+<div class="rail" id="rail"><div class="wrap">
+  <a href="#s1"><b>01</b>抓題</a><a href="#s2"><b>02</b>融合</a><a href="#s3"><b>03</b>瞇眼</a><a href="#s4"><b>04</b>構圖</a><a href="#s5"><b>05</b>配色</a><a href="#s6"><b>06</b>出圖</a><a href="#wall"><b>★</b>作品牆</a><a href="#archive"><b>∞</b>作品館</a>
+</div></div>
+
+<section class="station" id="s1"><div class="wrap st-grid">
+  <div class="bignum">01</div>
+  <div>
+    <div class="eyebrow">STATION 01 · BRIEF</div>
+    <h2>先寫出「一句話」</h2>
+    <p class="why">海報只有幾秒鐘。如果你的想法無法用一句話講完，觀眾也無法在幾秒內看懂。選一個議題，看看一句話如何長成一個畫面。</p>
+    <div class="lab-card"><div class="t">TOPIC → ONE SENTENCE → ONE IMAGE</div>
+      <div class="chips" id="topics"></div>
+      <div class="brief" style="margin-top:18px"><div><div class="sent" id="bSent"></div><div class="how" id="bHow"></div></div><img id="bImg" alt=""></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="station" id="s2"><div class="wrap st-grid">
+  <div class="bignum">02</div>
+  <div>
+    <div class="eyebrow">STATION 02 · FUSION</div>
+    <h2>找兩個東西，把它們黏在一起</h2>
+    <p class="why">好點子常常是兩個不相干的物件相撞。挑一組，按下「融合」。</p>
+    <div class="lab-card"><div class="t">OBJECT A × OBJECT B</div>
+      <div class="chips" id="combos"></div>
+      <div class="reactor" id="reactor"><div class="obj" id="oA"></div><div class="op">×</div><div class="obj" id="oB"></div><button class="go" id="go">融合</button><div class="res" id="res"><img id="resImg" alt=""></div></div>
+      <div class="react-note" id="rNote"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="station" id="s3"><div class="wrap st-grid">
+  <div class="bignum">03</div>
+  <div>
+    <div class="eyebrow">STATION 03 · SQUINT TEST</div>
+    <h2>瞇眼測試：糊掉之後，還看得出什麼？</h2>
+    <p class="why">把畫面糊掉，細節消失，剩下的就是海報真正的「第一眼」。拖曳滑桿，換一張海報試試。</p>
+    <div class="lab-card"><div class="t">BLUR = EYES HALF CLOSED</div>
+      <div class="pick" id="pick3"></div>
+      <div class="viewer"><div class="pframe"><div class="pimg"><img id="img3" alt=""></div></div>
+        <div class="ctrl"><label>瞇眼程度　<span id="v3">0</span></label><input type="range" id="blur" min="0" max="16" value="0">
+          <div class="read" id="read3">往右拖。如果主角還在，這張海報的第一眼就成功了；如果整張糊成一片，代表層次不夠。</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="station" id="s4"><div class="wrap st-grid">
+  <div class="bignum">04</div>
+  <div>
+    <div class="eyebrow">STATION 04 · COMPOSITION</div>
+    <h2>構圖：把輔助線疊上去</h2>
+    <p class="why">不是每張都要照規則，但先知道規則在哪，才知道自己是在破壞還是在遵守。</p>
+    <div class="lab-card"><div class="t">OVERLAY GUIDES</div>
+      <div class="pick" id="pick4"></div>
+      <div class="viewer"><div class="pframe"><div class="pimg"><img id="img4" alt=""><svg class="ov" id="ov" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div>
+        <div class="ctrl"><label>輔助線</label><div class="chips" id="guides"></div>
+          <div class="read" id="read4">選一種輔助線，看主體、眼睛、標語各自落在哪裡。</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="station" id="s5"><div class="wrap st-grid">
+  <div class="bignum">05</div>
+  <div>
+    <div class="eyebrow">STATION 05 · COLOR</div>
+    <h2>配色：幾個顏色就夠？</h2>
+    <p class="why">點一個色票，讓它變成海報的背景牆，看看這張海報和顏色之間的關係。</p>
+    <div class="lab-card"><div class="t">PALETTE</div>
+      <div class="pick" id="pick5"></div>
+      <div class="viewer"><div class="pframe" id="frame5"><div class="pimg"><img id="img5" alt=""></div></div>
+        <div class="ctrl"><label>主要色票（點選）</label><div class="sw" id="sw"></div>
+          <div class="read" id="read5">這個色票由我手動從畫面中挑出，不是自動取色。</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="station" id="s6"><div class="wrap st-grid">
+  <div class="bignum">06</div>
+  <div>
+    <div class="eyebrow">STATION 06 · OUTPUT</div>
+    <h2>出圖：70×100 公分有多大？</h2>
+    <p class="why">螢幕上一張小圖，印出來是一面牆。出圖前，把清單逐項打勾。</p>
+    <div class="lab-card"><div class="t">SCALE &amp; PRE-FLIGHT</div>
+      <div class="scale"><div class="a4"><i>A4</i></div><div class="post"><i>70×100</i></div><div class="person"><i>身高 170</i></div></div>
+      <ul class="check" id="check"></ul>
+      <div class="bar"><i id="barFill"></i></div><div class="ready" id="ready"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wall" id="wall"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">AWARD WALL</div><h2 style="margin-top:8px;color:#fff">學生得獎作品牆</h2></div><p>點開一張，看它怎麼用上面的步驟。</p></div>
+  <div class="pins" id="pins"></div>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx" aria-label="關閉">×</button><div class="box"><img id="lbImg" alt=""><div><div class="tag" id="lbTag"></div><h3 id="lbT"></h3><p id="lbP"></p></div></div></div>
+
+<section class="arch" id="archive"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">ARCHIVE</div><h2 style="margin-top:8px">實驗室主持人的作品</h2></div><p>以上流程的實際成品。縮圖展示。</p></div>
+  <div class="mason" id="mason"></div>
+  <p class="note">以上為縮圖，不提供原檔。</p>
+</div></section>
+
+<footer><div class="wrap"><div class="row"><div><h3>海報實驗室</h3><p>概念教室：沒有實體空間，只有流程。<br>中國科技大學視覺傳達設計系暨碩士班</p><a class="cta" href="https://web.cute.edu.tw/dvcd/facilities.html">回系專業實驗室</a></div></div></div></footer>
+<script src="app.js?v=2"></script>
+</body></html>
