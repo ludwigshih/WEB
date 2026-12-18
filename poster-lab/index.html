@@ -7,7 +7,7 @@
 <meta name="description" content="一間沒有教室的專業教室：從一句話到 70×100 公分的海報製作流程，搭配學生得獎作品解剖。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top">
 <nav class="nav"><div class="wrap">
@@ -44,7 +44,7 @@
     <p class="why">海報只有幾秒鐘。如果你的想法無法用一句話講完，觀眾也無法在幾秒內看懂。選一個議題，看看一句話如何長成一個畫面。</p>
     <div class="lab-card"><div class="t">TOPIC → ONE SENTENCE → ONE IMAGE</div>
       <div class="chips" id="topics"></div>
-      <div class="brief" style="margin-top:18px"><div><div class="sent" id="bSent"></div><div class="how" id="bHow"></div></div><img id="bImg" alt=""></div>
+      <div class="brief" style="margin-top:18px"><div><div class="sent" id="bSent"></div><div class="how" id="bHow"></div><div class="stucap" id="cap1"></div></div><img id="bImg" alt=""></div>
     </div>
   </div>
 </div></section>
@@ -68,11 +68,11 @@
   <div>
     <div class="eyebrow">STATION 03 · SQUINT TEST</div>
     <h2>瞇眼測試：糊掉之後，還看得出什麼？</h2>
-    <p class="why">把畫面糊掉，細節消失，剩下的就是海報真正的「第一眼」。拖曳滑桿，換一張海報試試。</p>
+    <p class="why">把畫面糊掉，細節消失，剩下的就是海報真正的「第一眼」。拖曳滑桿，看這張學生作品還剩什麼。</p>
     <div class="lab-card"><div class="t">BLUR = EYES HALF CLOSED</div>
       <div class="pick" id="pick3"></div>
       <div class="viewer"><div class="pframe"><div class="pimg"><img id="img3" alt=""></div></div>
-        <div class="ctrl"><label>瞇眼程度　<span id="v3">0</span></label><input type="range" id="blur" min="0" max="16" value="0">
+        <div class="ctrl"><div class="stucap" id="cap3"></div><label>瞇眼程度　<span id="v3">0</span></label><input type="range" id="blur" min="0" max="16" value="0">
           <div class="read" id="read3">往右拖。如果主角還在，這張海報的第一眼就成功了；如果整張糊成一片，代表層次不夠。</div></div></div>
     </div>
   </div>
@@ -87,7 +87,7 @@
     <div class="lab-card"><div class="t">OVERLAY GUIDES</div>
       <div class="pick" id="pick4"></div>
       <div class="viewer"><div class="pframe"><div class="pimg"><img id="img4" alt=""><svg class="ov" id="ov" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div>
-        <div class="ctrl"><label>輔助線</label><div class="chips" id="guides"></div>
+        <div class="ctrl"><div class="stucap" id="cap4"></div><label>輔助線</label><div class="chips" id="guides"></div>
           <div class="read" id="read4">選一種輔助線，看主體、眼睛、標語各自落在哪裡。</div></div></div>
     </div>
   </div>
@@ -98,11 +98,11 @@
   <div>
     <div class="eyebrow">STATION 05 · COLOR</div>
     <h2>配色：幾個顏色就夠？</h2>
-    <p class="why">點一個色票，讓它變成海報的背景牆，看看這張海報和顏色之間的關係。</p>
+    <p class="why">點一個色票，讓它變成這張學生作品的背景牆，看看這張海報和顏色之間的關係。</p>
     <div class="lab-card"><div class="t">PALETTE</div>
       <div class="pick" id="pick5"></div>
       <div class="viewer"><div class="pframe" id="frame5"><div class="pimg"><img id="img5" alt=""></div></div>
-        <div class="ctrl"><label>主要色票（點選）</label><div class="sw" id="sw"></div>
+        <div class="ctrl"><div class="stucap" id="cap5"></div><label>主要色票（點選）</label><div class="sw" id="sw"></div>
           <div class="read" id="read5">這個色票由我手動從畫面中挑出，不是自動取色。</div></div></div>
     </div>
   </div>
@@ -130,11 +130,10 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx" aria-label="關閉">×</button><div class="box"><img id="lbImg" alt=""><div><div class="tag" id="lbTag"></div><h3 id="lbT"></h3><p id="lbP"></p></div></div></div>
 
 <section class="arch" id="archive"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">ARCHIVE</div><h2 style="margin-top:8px">實驗室主持人的作品</h2></div><p>以上流程的實際成品。縮圖展示。</p></div>
+  <div class="sec-head"><div><div class="eyebrow">ARCHIVE</div><h2 style="margin-top:8px">實驗室主持人的作品</h2></div><p>以上流程的實際成品。</p></div>
   <div class="mason" id="mason"></div>
-  <p class="note">以上為縮圖，不提供原檔。</p>
 </div></section>
 
 <footer><div class="wrap"><div class="row"><div><h3>海報實驗室</h3><p>概念教室：沒有實體空間，只有流程。<br>中國科技大學視覺傳達設計系暨碩士班</p><a class="cta" href="https://web.cute.edu.tw/dvcd/facilities.html">回系專業實驗室</a></div></div></div></footer>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body></html>

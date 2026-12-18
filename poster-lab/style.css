@@ -159,3 +159,7 @@ footer .cta{display:inline-block;margin-top:16px;background:#fff;color:#111;padd
 .arch .mason img{width:100%;margin:0 0 10px;border-radius:2px;break-inside:avoid;transition:transform .25s,box-shadow .25s;-webkit-user-drag:none;user-select:none}
 .arch .mason img:hover{transform:scale(1.07);box-shadow:0 10px 24px rgba(0,0,0,.25);position:relative;z-index:2}
 .arch .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+.stucap{display:inline-block;font:700 12px var(--mono,monospace);letter-spacing:.04em;background:var(--hl,#ffd45e);color:#16161a;padding:4px 10px;border-radius:999px;margin:0 0 12px}
+.stucap:empty{display:none}
+.brief .stucap{margin:12px 0 0}
