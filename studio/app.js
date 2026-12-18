@@ -290,4 +290,29 @@ const cats=[['all','全部'],['flash','燈具'],['mod','控光配件'],['stand',
 const gt=$('#gearTabs'),gl=$('#gearList');
 function showGear(c){$$('.pill',gt).forEach((b,i)=>b.classList.toggle('on',cats[i][0]===c));gl.innerHTML='';gear.filter(g=>c==='all'||g[0]===c).forEach(g=>gl.appendChild(el('div','g','<div class="top"><b>'+g[1]+'</b><span class="n">×'+g[2]+'</span></div>'+(g[4]?'<p>'+g[4]+'</p>':'')+'<div class="y">購置 '+g[3]+'</div>')))}
 cats.forEach(([k,n])=>{const b=el('button','pill',n);b.onclick=()=>showGear(k);gt.appendChild(b)});showGear('all');
+
+
+/* case: real shoot series */
+{
+const cats=[
+{k:'全貌平拍',d:'先把所有東西擺進同一個畫面，交代這組商品有什麼。',f:['c01','c02','c03']},
+{k:'包裝外觀',d:'盒面與紙質是設計的重點，用低角度與斜角讓版面反光、露出質感。',f:['c04','c05','c06','c07','c08']},
+{k:'開箱',d:'打開之後的層次：上層、抽屜、配件，擺出被打開的順序。',f:['c09','c10','c11','c12']},
+{k:'情境擺設',d:'把單品放進場景，用方向性的光拉出長影，畫面才有故事。',f:['c13','c14','c15','c16','c17','c18','c19','c20']},
+{k:'單品細節',d:'最後逐一貼近拍：材質、刻字、排列，背景分別用黑與白。',f:['c21','c22','c23','c24','c25']}];
+const tabs=$('#caseTabs'),im=$('#caseImg'),cnt=$('#caseCount'),tag=$('#caseTag'),ttl=$('#caseTitle'),dsc=$('#caseDesc'),strip=$('#caseStrip');
+if(!tabs)return;
+let ci=0,ii=0;
+cats.forEach((c,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=(i+1)+' '+c.k;b.onclick=()=>{ci=i;ii=0;draw()};tabs.appendChild(b)});
+function draw(){const c=cats[ci];
+ $$('.pill',tabs).forEach((b,k)=>b.classList.toggle('on',k===ci));
+ tag.textContent='STEP '+(ci+1)+' / '+cats.length;ttl.textContent=c.k;dsc.textContent=c.d;
+ strip.innerHTML='';c.f.forEach((f,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','第'+(k+1)+'張');const t=document.createElement('img');t.src='img/case/'+f+'.webp';t.alt='';t.loading='lazy';b.appendChild(t);b.onclick=()=>{ii=k;show()};strip.appendChild(b)});
+ show()}
+function show(){const c=cats[ci];im.style.opacity=.2;const n=new Image();n.onload=()=>{im.src=n.src;im.style.opacity=1};n.src='img/case/'+c.f[ii]+'.webp';
+ cnt.textContent=(ii+1)+' / '+c.f.length;$$('button',strip).forEach((b,k)=>b.classList.toggle('on',k===ii))}
+function step(d){const c=cats[ci];ii+=d;if(ii>=c.f.length){ci=(ci+1)%cats.length;ii=0;draw();return}if(ii<0){ci=(ci+cats.length-1)%cats.length;ii=cats[ci].f.length-1;draw();return}show()}
+$('#cPrev').onclick=()=>step(-1);$('#cNext').onclick=()=>step(1);
+draw();
+}
 })();
