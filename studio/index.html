@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
   <a class="brand" href="#top">中國科技大學視覺傳達設計系<small>暨碩士班 · 商業攝影棚</small></a>
   <ul>
     <li><a href="#stage">進棚看看</a></li>
-    <li><a href="#tour">亂中有序</a></li>
+    <li><a href="#tour">器材角落</a></li>
     <li><a href="#lab">光的實驗</a></li>
     <li><a href="#works">作業示範</a></li>
     <li><a href="#case">實拍範例</a></li>
@@ -27,7 +27,7 @@
 </div></header>
 
 <div class="hero" id="top">
-  <img src="img/hero-cyc.webp" alt="">
+  <svg class="hbg" viewBox="0 0 1600 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd45e" stop-opacity=".55"/><stop offset="1" stop-color="#ffd45e" stop-opacity="0"/></radialGradient><linearGradient id="hb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd45e" stop-opacity=".28"/><stop offset="1" stop-color="#ffd45e" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="210" fill="#101116"/><path d="M270 8L120 210H420Z" fill="url(#hb)"/><path d="M1330 8L1180 210H1480Z" fill="url(#hb)"/><circle cx="270" cy="8" r="90" fill="url(#hg)"/><circle cx="1330" cy="8" r="90" fill="url(#hg)"/><g fill="#2b2c33" stroke="#0d0d10" stroke-width="3"><rect x="232" y="0" width="76" height="26" rx="8"/><rect x="1292" y="0" width="76" height="26" rx="8"/></g><path d="M0 170H1600" stroke="#fff" stroke-opacity=".07"/></svg>
   <div class="in">
     <h1>商業攝影棚</h1>
     <div class="en">COMMERCIAL PHOTO STUDIO</div>
@@ -39,8 +39,8 @@
   <div class="eyebrow">PHOTO STUDIO · 專業教室</div>
   <div class="intro-grid">
     <div>
-      <h2>看起來很亂，<br>是因為<mark>光</mark>一直在被做出來。</h2>
-      <p class="lead">新竹校區日B113。一面白牆就是無縫背景，四台以上閃燈同時待命，多色背景紙隨時降下來。這裡沒有擺好的樣品間，只有被一屆屆同學拉過來、架起來、拍完又收回去的燈。想知道這間棚能做什麼，往下滑，用滑鼠當一盞燈。</p>
+      <h2><mark>光</mark>，是在這裡<br>一盞一盞做出來的。</h2>
+      <p class="lead">新竹校區日B113。一面白牆就是無縫背景，四台以上閃燈同時待命，多色背景紙隨時降下來。想知道這間棚能做什麼，往下滑，用滑鼠當一盞燈。</p>
     </div>
     <div class="stats">
       <div class="stat"><b data-n="11">0</b><span>閃光棚燈<br>（含 600W 級）</span></div>
@@ -55,8 +55,8 @@
   <h2>關著燈的攝影棚，你來打光。</h2>
   <p class="sub">滑鼠（手指）就是一盞聚光燈，被照到的地方才看得見。點一下，閃燈會「啪」地全亮。</p>
   <div class="spot" id="spot">
-    <img class="dim" id="spotDim" src="img/hero-cyc.webp" alt="攝影棚">
-    <img class="lit" id="spotLit" src="img/hero-cyc.webp" alt="">
+    <img class="dim" id="spotDim" src="img/scene/cyc.svg" alt="攝影棚示意">
+    <img class="lit" id="spotLit" src="img/scene/cyc.svg" alt="">
     <div class="flash" id="flash"></div>
     <div class="cursor"></div>
     <div class="hint">MOVE = 聚光燈　CLICK = 閃燈</div>
@@ -65,7 +65,7 @@
 </div></section>
 
 <section id="tour"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow">TOUR · 02</div><h2 style="margin-top:8px">亂中有序：點開每個角落</h2></div><p>每一堆看似雜亂的東西，都有自己的工作。</p></div>
+  <div class="sec-head reveal"><div><div class="eyebrow">TOUR · 02</div><h2 style="margin-top:8px">器材角落：點開每個細節</h2></div><p>每一件器材，都有自己的工作。</p></div>
   <div class="tour reveal">
     <div>
       <div class="tour-tabs" id="tourTabs"></div>
@@ -76,12 +76,11 @@
 </div></section>
 
 <section style="padding-top:8px"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow">BEFORE / AFTER · 03</div><h2 style="margin-top:8px">同一個角落，換一種看法</h2></div><p>左右拖曳。左：隨手拍；右：調光調色後。</p></div>
-  <div class="ba reveal" id="ba">
-    <img src="img/graded-corner.webp" alt="調色後">
-    <img class="top" src="img/raw-corner.webp" alt="原始">
-    <div class="bar"></div>
-    <span class="cap l">隨手拍</span><span class="cap r">調色後</span>
+  <div class="sec-head reveal"><div><div class="eyebrow">THREE KNOBS · 03</div><h2 style="margin-top:8px">一盞燈，只有三個旋鈕</h2></div><p>下一站的實驗室，動的就是這三件事。</p></div>
+  <div class="knobs reveal">
+    <div class="knob"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#16161a" stroke-dasharray="3 5"/><circle cx="60" cy="60" r="16" fill="#e8e6dc" stroke="#16161a" stroke-width="3"/><line x1="60" y1="60" x2="96" y2="30" stroke="#ffd45e" stroke-width="4"/><circle cx="96" cy="30" r="9" fill="#ffd45e" stroke="#16161a" stroke-width="3"/></svg><b>01 方向</b><p>光從哪裡來：正面、側面、頂光、逆光。同一張臉，換一個方向，就換一種個性。</p></div>
+    <div class="knob"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="10" fill="#ffd45e" stroke="#16161a" stroke-width="3"/><circle cx="60" cy="60" r="28" fill="none" stroke="#16161a" stroke-width="3" stroke-opacity=".55"/><circle cx="60" cy="60" r="46" fill="none" stroke="#16161a" stroke-width="3" stroke-opacity=".25"/></svg><b>02 大小</b><p>光源愈大，陰影邊緣愈柔；光源愈小，陰影愈硬、愈戲劇。柔光罩、反射傘，都是在改這一項。</p></div>
+    <div class="knob"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="62" width="22" height="40" fill="#16161a"/><rect x="49" y="40" width="22" height="62" fill="#16161a" fill-opacity=".6"/><rect x="84" y="18" width="22" height="84" fill="#ffd45e" stroke="#16161a" stroke-width="3"/></svg><b>03 強弱</b><p>主燈與補光的差距，就是光比。差距小，畫面平順；差距大，立體感與情緒都跟著拉高。</p></div>
   </div>
 </div></section>
 
@@ -149,6 +148,6 @@
   </div>
 </div></footer>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

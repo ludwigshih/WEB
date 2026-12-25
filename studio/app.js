@@ -12,10 +12,10 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 $$('[data-n]').forEach(n=>cio.observe(n));
 
 /* ---------- 01 spotlight ---------- */
-const spotImgs=[['hero-cyc.webp','無縫白牆'],['octabox.webp','器材角'],['backdrop.webp','背景紙'],['classzone.webp','教學區']];
+const spotImgs=[['cyc.svg','無縫白牆'],['corner.svg','器材角'],['backdrop.svg','背景紙'],['stands.svg','燈架區']];
 const spot=$('#spot'),dim=$('#spotDim'),lit=$('#spotLit'),flash=$('#flash');
 const st=$('#spotTabs');
-spotImgs.forEach(([src,name],i)=>{const b=el('button','pill'+(i?'':' on'),name);b.onclick=()=>{$$('.pill',st).forEach(x=>x.classList.remove('on'));b.classList.add('on');dim.src=lit.src='img/'+src};st.appendChild(b)});
+spotImgs.forEach(([src,name],i)=>{const b=el('button','pill'+(i?'':' on'),name);b.onclick=()=>{$$('.pill',st).forEach(x=>x.classList.remove('on'));b.classList.add('on');dim.src=lit.src='img/scene/'+src};st.appendChild(b)});
 function setSpot(ev){const r=spot.getBoundingClientRect();const x=ev.clientX-r.left,y=ev.clientY-r.top;
   spot.style.setProperty('--x',x+'px');spot.style.setProperty('--y',y+'px');spot.style.setProperty('--r',Math.max(120,r.width*.17)+'px')}
 spot.addEventListener('pointermove',setSpot);
@@ -24,28 +24,28 @@ spot.style.setProperty('--x','38%');spot.style.setProperty('--y','48%');spot.sty
 
 /* ---------- 02 tour ---------- */
 const tours=[
- {k:'器材角',img:'octabox.webp',dots:[
+ {k:'器材角',img:'corner.svg',dots:[
   [69,41,'八角無影罩','150 公分八角柔光罩。把光源變大，光就變軟；內側銀面讓光更集中。'],
   [88,82,'格柵柔光箱','前面加一層蜂巢格柵，光只往前走、不亂漫射，拍人像和產品都能精準控制光的範圍。'],
   [43,76,'背景色紙與紙捲','成捲的色紙和黑白紙，拍靜物時鋪在攝影台上當底，也可以拿來當反光或擋光。'],
   [15,44,'C 型燈架與延伸臂','不鏽鋼 C-Stand 加延伸桿臂，能把燈懸在被攝物正上方，拍俯視靜物很需要。']]},
- {k:'燈架區',img:'gearcorner.webp',dots:[
+ {k:'燈架區',img:'stands.svg',dots:[
   [54,55,'閃光棚燈','裝在燈架上的棚燈。搭配觸發器，按下快門時所有燈同步閃光。'],
   [14,56,'反射傘','白色反射傘，把閃燈往傘內打，反彈出柔和、範圍大的光。'],
   [84,74,'燈架收納木箱','各種高度的燈架與腳架分類立在木箱裡，拿取方便，也不會倒。'],
-  [86,34,'八角柔光罩','左上角隱約露出的是八角柔光罩，也是人像最常用的主燈配件。']]},
- {k:'背景紙',img:'backdrop.webp',dots:[
+  [86,34,'八角柔光罩','八角柔光罩是人像最常用的主燈配件，光柔、陰影邊緣也柔。']]},
+ {k:'背景紙',img:'backdrop.svg',dots:[
   [21,60,'紫色背景紙','一整捲掛在背景架上，需要時往下拉，拍完收回去。換顏色就換氣氛。'],
   [56,60,'藍色背景紙','同一支背景架可同時掛兩種顏色，按需求輪流降下。'],
   [71,40,'升降鏈條','彩色塑膠鏈條用來升降、固定背景紙的高度。']]},
- {k:'腳架堆',img:'stands.webp',dots:[
+ {k:'腳架堆',img:'tripods.svg',dots:[
   [28,34,'三向雲台腳架','相機腳架與雲台。拍靜物、慢速快門和光軌時，相機一動就糊，一定靠它。'],
   [62,30,'燈架','每支燈架上的白色標籤是編號，方便盤點與歸位。'],
   [50,82,'快拆板','藍色的是相機快拆板，換腳架或手持時一扣就卸下。']]}
 ];
 const tt=$('#tourTabs'),tp=$('#tourPhoto'),ti=$('#tourInfo'),timg=$('#tourImg');
 let ci=0;
-function showTour(i){ci=i;$$('.pill',tt).forEach((b,k)=>b.classList.toggle('on',k===i));tp.src='img/'+tours[i].img;
+function showTour(i){ci=i;$$('.pill',tt).forEach((b,k)=>b.classList.toggle('on',k===i));tp.src='img/scene/'+tours[i].img;
   $$('.dot',timg).forEach(d=>d.remove());
   tours[i].dots.forEach((d,k)=>{const b=el('button','dot',k+1);b.style.left=d[0]+'%';b.style.top=d[1]+'%';b.onclick=()=>pick(k);timg.appendChild(b)});
   pick(0)}
@@ -53,13 +53,6 @@ function pick(k){const d=tours[ci].dots[k];$$('.dot',timg).forEach((x,j)=>x.clas
   ti.innerHTML='<div class="tag">'+tours[ci].k+' · '+(k+1)+' / '+tours[ci].dots.length+'</div><h3>'+d[2]+'</h3><p>'+d[3]+'</p>'}
 tours.forEach((t,i)=>{const b=el('button','pill',t.k);b.onclick=()=>showTour(i);tt.appendChild(b)});
 showTour(0);
-
-/* ---------- 03 before/after ---------- */
-(function(){const ba=$('#ba');let drag=false;
- const set=x=>{const r=ba.getBoundingClientRect();let p=Math.max(2,Math.min(98,(x-r.left)/r.width*100));ba.style.setProperty('--p',p+'%')};
- ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});
- ba.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});
- ba.addEventListener('pointerup',()=>drag=false);ba.style.setProperty('--p','55%')})();
 
 /* ---------- 04 lighting lab ---------- */
 const cv=$('#bust'),cx=cv.getContext('2d');
